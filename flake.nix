@@ -12,9 +12,14 @@
       inputs.clash-compiler.follows = "clash-compiler";
       inputs.clash-protocols-src.follows = "clash-protocols-src";
     };
+    clash-shockwaves = {
+      url = "github:clash-lang/clash-shockwaves?ref=v1.1.3";
+      inputs.clash-compiler.follows = "clash-compiler";
+      inputs.flake-utils.follows = "flake-utils";
+    };
     ecpprog.url = "github:diegodiv/ecpprog";
   };
-  outputs = { nixpkgs, ecpprog, flake-utils, clash-compiler, clash-cores, ... }:
+  outputs = { nixpkgs, ecpprog, flake-utils, clash-compiler, clash-cores, clash-shockwaves, ... }:
     flake-utils.lib.eachDefaultSystem (system:
       let
         # The GHC version you would like to use
@@ -31,26 +36,13 @@
         }).extend clash-compiler.overlays.${compiler-version})."clashPackages-${compiler-version}";
 
         # Patch programs to be the correct version we want
-        overlay = final: prev:
-          let
-            clash-cores-pkgs = clash-cores.overlays.${system}.default final prev;
-          in
-          clash-cores-pkgs // {
-            clash-cores = pkgs.haskell.lib.dontCheck clash-cores-pkgs.clash-cores;
-
-            clash-prelude = pkgs.haskell.lib.dontCheck prev.clash-prelude;
-
-            clash-shockwaves = pkgs.haskell.lib.dontCheck (final.callHackageDirect {
-              pkg = "clash-shockwaves";
-              ver = "1.0.1";
-              sha256 = "sha256-EeZ6lm83Uv/oO5LnDvC7Ii9rA10jLU0Xdj3IcWHv/n8=";
-            } {});
-
-            clash-ila = prev.developPackage {
-              root = ./ila;
-              overrides = _: _: final;
-            };
+        overlay = final: prev: {
+          clash-ila = prev.developPackage {
+            root = ./ila;
+            overrides = _: _: final;
           };
+        } // clash-cores.overlays.${system}.default final prev
+          // clash-shockwaves.overlays.${system}.default final prev;
 
         ila-cli = import ./ila-cli/Cargo.nix {
           nixpkgs = nixpkgs;

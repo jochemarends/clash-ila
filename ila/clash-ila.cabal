@@ -69,16 +69,6 @@ executable clash
     clash-ila,
     examples
 
-executable gen-shockwaves-meta
-  import: common-options
-  main-is: shockwaves/Main.hs
-  build-depends:
-    base,
-    clash-ila,
-    clash-shockwaves,
-    text,
-    examples
-
 library
   import: common-options
   hs-source-dirs: src

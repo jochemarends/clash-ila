@@ -64,6 +64,35 @@
         "type": "github"
       }
     },
+    "clash-shockwaves": {
+      "inputs": {
+        "clash-compiler": [
+          "clash-compiler"
+        ],
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "clash-shockwaves",
+          "clash-compiler",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1790071727,
+        "narHash": "sha256-S0Rs8bWMcqWjQcK9Mcf59TNpZxypcPtqc2Pre/dQrLI=",
+        "owner": "clash-lang",
+        "repo": "clash-shockwaves",
+        "rev": "7510099e80d3ac0c8869dcd767c63e7bec82af03",
+        "type": "github"
+      },
+      "original": {
+        "owner": "clash-lang",
+        "ref": "v1.1.3",
+        "repo": "clash-shockwaves",
+        "type": "github"
+      }
+    },
     "ecpprog": {
       "inputs": {
         "flake-utils": "flake-utils_3",
@@ -286,6 +315,7 @@
         "clash-compiler": "clash-compiler",
         "clash-cores": "clash-cores",
         "clash-protocols-src": "clash-protocols-src",
+        "clash-shockwaves": "clash-shockwaves",
         "ecpprog": "ecpprog",
         "flake-utils": "flake-utils_4",
         "nixpkgs": "nixpkgs_3"
